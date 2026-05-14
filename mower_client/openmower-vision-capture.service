@@ -1,0 +1,15 @@
+[Unit]
+Description=OpenMower vision training data capture/uploader
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+WorkingDirectory=/opt/openmower-vision-capture
+ExecStart=/usr/bin/python3 /opt/openmower-vision-capture/mower_capture_uploader.py --config /opt/openmower-vision-capture/config.yaml
+Restart=always
+RestartSec=5
+User=root
+
+[Install]
+WantedBy=multi-user.target

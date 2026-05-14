@@ -1,0 +1,36 @@
+log_level: INFO
+
+mqtt:
+  host: "127.0.0.1"
+  port: 1883
+  username: null
+  password: null
+
+  # Change this after inspecting OpenMower MQTT traffic, for example:
+  # mosquitto_sub -h 127.0.0.1 -t '#' -v
+  pose_topic: "openmower/pose"
+
+# Input payload is expected to be JSON. These are dot-paths into the MQTT JSON message.
+# Example expected message:
+# {"pose":{"x":12.3,"y":4.5,"heading":1.57},"status":{"gps_ok":true}}
+pose_mapping:
+  x: "pose.x"
+  y: "pose.y"
+  heading: "pose.heading"
+  gps_ok: "status.gps_ok"
+
+capture:
+  device: "/dev/video0"
+  resolution: "1280x720"
+  interval_seconds: 2.0
+  max_pose_age_seconds: 2.0
+  require_gps_ok: true
+  gps_ok_field: "gps_ok"
+  skip_frames: 5
+  temp_dir: "/tmp/openmower_vision_samples"
+  delete_after_upload: true
+
+upload:
+  server_url: "http://YOUR_SERVER_IP:8000"
+  mower_id: "openmower-1"
+  timeout_seconds: 15
